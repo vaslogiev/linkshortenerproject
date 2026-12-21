@@ -1,3 +1,7 @@
+## UI Instructions
+
+All UI work must follow [UI.instructions.md](./.github/instructions/UI.instructions.md): build every interface with shadcn/ui components, do not create custom components unless absolutely necessary, and load the `shadcn` skill for up-to-date usage guidance.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
