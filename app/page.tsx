@@ -10,7 +10,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { ClerkAuthButton } from "@/components/ClerkAuthButton";
 import {
   Card,
@@ -20,6 +20,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { cn } from "cn";
 
 const links = [
   {
@@ -94,14 +95,15 @@ export default function Home() {
                 Get started for free
                 <ArrowRight data-icon="inline-end" />
               </ClerkAuthButton>
-              <Button
-                render={<a href="#how-it-works" />}
-                variant="outline"
-                size="lg"
-                className="h-12 px-6 text-base"
+              <a
+                href="#how-it-works"
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "lg" }),
+                  "h-12 px-6 text-base"
+                )}
               >
                 See how it works
-              </Button>
+              </a>
             </div>
             <div className="mt-7 flex items-center gap-2 text-sm text-muted-foreground">
               <Check className="text-primary" />
@@ -277,14 +279,16 @@ export default function Home() {
             A good link should take seconds to make and feel great to share.
             That’s the whole idea.
           </p>
-          <Button
-            render={<a href="#get-started" />}
-            variant="link"
-            className="mt-5 h-auto px-0 text-base"
+          <a
+            href="#get-started"
+            className={cn(
+              buttonVariants({ variant: "link" }),
+              "mt-5 h-auto px-0 text-base"
+            )}
           >
             Make your first link
             <ArrowRight data-icon="inline-end" />
-          </Button>
+          </a>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <Card className="border-0 bg-muted/60 shadow-none ring-1 ring-foreground/10">
