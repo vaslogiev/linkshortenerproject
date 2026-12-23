@@ -74,9 +74,11 @@ export default function Home() {
         />
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 pb-20 pt-16 sm:px-10 sm:pb-28 sm:pt-24 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16 lg:px-12 lg:pt-28">
           <div className="flex flex-col items-start">
-            <Badge variant="secondary" className="mb-7 gap-2 rounded-full px-3 py-1.5">
-              <Sparkles data-icon="inline-start" />
-              A little link magic
+            <Badge
+              variant="secondary"
+              className="mb-7 gap-2 rounded-full px-3 py-1.5"
+            >
+              <Sparkles data-icon="inline-start" />A little link magic
             </Badge>
             <h1 className="max-w-2xl text-5xl font-semibold leading-[1.04] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
               Make every link a{" "}
@@ -99,7 +101,7 @@ export default function Home() {
                 href="#how-it-works"
                 className={cn(
                   buttonVariants({ variant: "outline", size: "lg" }),
-                  "h-12 px-6 text-base"
+                  "h-12 px-6 text-base",
                 )}
               >
                 See how it works
@@ -140,7 +142,9 @@ export default function Home() {
                 </div>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                   <div className="rounded-xl bg-muted/70 p-3 sm:p-4">
-                    <p className="text-xs text-muted-foreground">Total clicks</p>
+                    <p className="text-xs text-muted-foreground">
+                      Total clicks
+                    </p>
                     <p className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">
                       4,381
                     </p>
@@ -150,7 +154,9 @@ export default function Home() {
                     </p>
                   </div>
                   <div className="rounded-xl bg-muted/70 p-3 sm:p-4">
-                    <p className="text-xs text-muted-foreground">Active links</p>
+                    <p className="text-xs text-muted-foreground">
+                      Active links
+                    </p>
                     <p className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">
                       24
                     </p>
@@ -193,7 +199,9 @@ export default function Home() {
                         </div>
                         <div className="shrink-0 text-right">
                           <p className="text-sm font-medium">{link.clicks}</p>
-                          <p className="text-xs text-muted-foreground">clicks</p>
+                          <p className="text-xs text-muted-foreground">
+                            clicks
+                          </p>
                         </div>
                       </div>
                     </div>
@@ -207,7 +215,9 @@ export default function Home() {
               </div>
               <div>
                 <p className="text-sm font-medium">Your link is ready</p>
-                <p className="text-xs text-muted-foreground">tidy.link/launch</p>
+                <p className="text-xs text-muted-foreground">
+                  tidy.link/launch
+                </p>
               </div>
             </div>
           </div>
@@ -283,7 +293,7 @@ export default function Home() {
             href="#get-started"
             className={cn(
               buttonVariants({ variant: "link" }),
-              "mt-5 h-auto px-0 text-base"
+              "mt-5 h-auto px-0 text-base",
             )}
           >
             Make your first link
@@ -293,7 +303,10 @@ export default function Home() {
         <div className="grid gap-4 sm:grid-cols-2">
           <Card className="border-0 bg-muted/60 shadow-none ring-1 ring-foreground/10">
             <CardHeader>
-              <Badge variant="secondary" className="mb-3 size-8 rounded-full p-0">
+              <Badge
+                variant="secondary"
+                className="mb-3 size-8 rounded-full p-0"
+              >
                 1
               </Badge>
               <CardTitle className="text-lg">Add your long link</CardTitle>
@@ -330,7 +343,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="get-started" className="px-6 pb-20 sm:px-10 sm:pb-24 lg:px-12">
+      <section
+        id="get-started"
+        className="px-6 pb-20 sm:px-10 sm:pb-24 lg:px-12"
+      >
         <Card className="mx-auto max-w-7xl overflow-hidden border-0 bg-foreground text-background shadow-none">
           <CardContent className="relative flex flex-col items-start justify-between gap-8 px-7 py-10 sm:px-10 sm:py-12 lg:flex-row lg:items-center lg:px-14">
             <div

@@ -11,6 +11,15 @@ import {
   updateLinkForUser,
   upsertUser,
 } from "@/data";
+import { createRateLimiter } from "@/lib/rate-limit";
+
+// Per-user sliding window for link mutations. Prevents authenticated
+// users from spamming link creation to exhaust the short-code space
+// or drive up database load.
+const linkMutationLimiter = createRateLimiter({
+  limit: 30,
+  windowMs: 60_000,
+});
 
 const urlSchema = z
   .string()
@@ -68,6 +77,13 @@ export async function createLinkAction(input: {
   const { userId } = await auth();
   if (!userId) throw new Error("Unauthorized");
 
+  const { allowed } = linkMutationLimiter.check(userId);
+  if (!allowed) {
+    return {
+      error: "You're creating links too quickly. Please wait a minute and try again.",
+    };
+  }
+
   const parsed = createLinkSchema.safeParse(input);
   if (!parsed.success) {
     return { error: parsed.error.issues[0]?.message ?? "Invalid link details." };
@@ -117,6 +133,13 @@ export async function updateLinkAction(input: {
   const { userId } = await auth();
   if (!userId) throw new Error("Unauthorized");
 
+  const { allowed } = linkMutationLimiter.check(userId);
+  if (!allowed) {
+    return {
+      error: "You're making changes too quickly. Please wait a minute and try again.",
+    };
+  }
+
   const parsed = updateLinkSchema.safeParse(input);
   if (!parsed.success) {
     return { error: parsed.error.issues[0]?.message ?? "Invalid link details." };
@@ -148,6 +171,13 @@ export async function deleteLinkAction(input: {
 }): Promise<ActionResult> {
   const { userId } = await auth();
   if (!userId) throw new Error("Unauthorized");
+
+  const { allowed } = linkMutationLimiter.check(userId);
+  if (!allowed) {
+    return {
+      error: "You're making changes too quickly. Please wait a minute and try again.",
+    };
+  }
 
   const parsed = deleteLinkSchema.safeParse(input);
   if (!parsed.success) {

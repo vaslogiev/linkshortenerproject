@@ -1,9 +1,5 @@
 import type { Metadata } from "next";
-import {
-  ClerkProvider,
-  Show,
-  UserButton,
-} from "@clerk/nextjs";
+import { ClerkProvider, Show, UserButton } from "@clerk/nextjs";
 import Link from "next/link";
 import { ArrowRight, Link2 } from "lucide-react";
 import { Suspense } from "react";
@@ -24,11 +20,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className="h-full antialiased"
-      suppressHydrationWarning
-    >
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
       <body className="flex min-h-screen flex-col">
         <ThemeProvider
           attribute="class"
@@ -47,16 +39,24 @@ export default function RootLayout({
                   <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
                     <Link2 />
                   </span>
-                  <span className="hidden text-lg min-[375px]:inline">TidyLink</span>
+                  <span className="hidden text-lg min-[375px]:inline">
+                    TidyLink
+                  </span>
                 </Link>
                 <nav
                   aria-label="Main navigation"
                   className="hidden items-center gap-8 text-sm text-muted-foreground md:flex"
                 >
-                  <Link className="transition-colors hover:text-foreground" href="/#features">
+                  <Link
+                    className="transition-colors hover:text-foreground"
+                    href="/#features"
+                  >
                     Features
                   </Link>
-                  <Link className="transition-colors hover:text-foreground" href="/#how-it-works">
+                  <Link
+                    className="transition-colors hover:text-foreground"
+                    href="/#how-it-works"
+                  >
                     How it works
                   </Link>
                 </nav>
@@ -64,7 +64,11 @@ export default function RootLayout({
                   <ModeToggle />
                   <Suspense>
                     <Show when="signed-out">
-                      <ClerkAuthButton action="sign-in" variant="ghost" size="lg">
+                      <ClerkAuthButton
+                        action="sign-in"
+                        variant="ghost"
+                        size="lg"
+                      >
                         Log in
                       </ClerkAuthButton>
                       <ClerkAuthButton action="sign-up" size="lg">
